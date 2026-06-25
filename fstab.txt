@@ -1,0 +1,15 @@
+
+#
+# /etc/fstab
+# Created by anaconda on Thu Jun 25 12:29:01 2026
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+UUID=3d366972-18c4-4a16-93de-b2ebcc9a0321 / xfs defaults 0 0
+UUID=d89b9398-6568-4b48-be83-8497120f3842 /boot xfs defaults 0 0
+UUID=F0B1-C1CA /boot/efi vfat umask=0077,shortname=winnt 0 2
+LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 2

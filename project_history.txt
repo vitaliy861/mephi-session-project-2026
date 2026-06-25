@@ -1,0 +1,67 @@
+    1  
+    2  ip -4 a
+    3  ip route
+    4  nmcli con show enp0s3 | grep -E 'ipv4.addresses|ipv4.gateway|ipv4.dns|ipv4.method'
+    5  sudo dnf install -y nginx tcpdump libcap-ng-utils dnf-plugins-core
+    6  dnf download tcpdump
+    7  cd /tmp
+    8  dnf download tcpdump
+    9  ls -lh tcpdump*.rpm
+   10  sudo rpm -Uvh --replacepkgs /tmp/tcpdump*.rpm
+   11  rpm -q nginx tcpdump libcap-ng-utils
+   12  nginx -v
+   13  tcpdump --version
+   14  lsblk
+   15  sudo parted -s /dev/sdb mklabel gpt
+   16  sudo parted -s /dev/sdb mkpart primary ext4 0% 100%
+   17  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   18  sudo mkdir -p /data/mephi-web
+   19  echo 'LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 2' | sudo tee -a /etc/fstab
+   20  sudo mount -a
+   21  lsblk -f
+   22  df -h /data/mephi-web
+   23  sudo systemctl daemon-reload
+   24  sudo systemctl enable --now nginx
+   25  systemctl status nginx --no-pager
+   26  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   27  ls -lh /tmp/nginx_recent_logs.txt
+   28  sudo groupadd mephi-devs
+   29  sudo useradd -m -G mephi-devs mephi-admin
+   30  echo 'mephi-admin:P@ssw0rd2026' | sudo chpasswd
+   31  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   32  sudo chmod 2775 /data/mephi-web
+   33  id mephi-admin
+   34  getent group mephi-devs
+   35  stat /data/mephi-web
+   36  getenforce
+   37  sudo dnf install -y policycoreutils-python-utils
+   38  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   39  sudo restorecon -Rv /data/mephi-web
+   40  ls -Zd /data/mephi-web
+   41  sudo setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
+   42  getcap /usr/sbin/tcpdump
+   43  sudo -u mephi-admin tcpdump --help
+   44  echo 'Hello from Student: 371762' | sudo -u mephi-admin tee /data/mephi-web/index.html
+   45  ls -l /data/mephi-web/index.html
+   46  cat /data/mephi-web/index.html
+   47  sudo restorecon -Rv /data/mephi-web
+   48  ls -Zd /data/mephi-web
+   49  ls -Z /data/mephi-web/index.html
+   50  grep -n "root" /etc/nginx/nginx.conf
+   51  sudo nano /etc/nginx/nginx.conf
+   52  sudo sed -i 's|root         /usr/share/nginx/html;|root         /data/mephi-web;|' /etc/nginx/nginx.conf
+   53  grep -n "root" /etc/nginx/nginx.conf
+   54  sudo nginx -t
+   55  sudo systemctl restart nginx
+   56  curl http://localhost
+   57  curl http://192.168.1.100
+   58  sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+   59  grep -n "^PermitRootLogin" /etc/ssh/sshd_config
+   60  sudo grep -n "^PermitRootLogin" /etc/ssh/sshd_config
+   61  sudo grep -n "PermitRootLogin" /etc/ssh/sshd_config
+   62  sudo systemctl restart sshd
+   63  sudo passwd -l root
+   64  sudo passwd -S root
+   65  sudo grep -n "PermitRootLogin" /etc/ssh/sshd_config
+   66  cd ~
+   67  history > ~/project_history.txt
